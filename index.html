@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INDIE//WIRE</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="header">
+    <a href="#" class="logo">INDIE<span>//</span>WIRE</a>
+
+    <nav class="nav">
+      <a href="#">NOTÍCIAS</a>
+      <a href="#">REVIEWS</a>
+      <a href="#">GUIAS</a>
+      <a href="#">SOBRE</a>
+      <button class="login-button" type="button" data-open-login>ENTRAR</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="featured">
+      <div class="section-label">DESTAQUE</div>
+
+      <article class="hero">
+        <div class="hero-image">
+          <img
+            src="imagens/INKARO%20TELA%20PRINCIPAL.jpg"
+            alt="INKARO"
+          >
+        </div>
+
+        <div class="hero-content">
+          <div class="tag">NOTÍCIAS</div>
+          <h1>INKARO</h1>
+          <h2>PARA OS AMANTES DE MEGAESTRUTURAS</h2>
+          <p>
+            INKARO mistura parkour frenético e combate em primeira pessoa em um mundo de megaconstruções decadentes. Atravesse estruturas gigantescas, enfrente criaturas anômalas e descubra um mundo tão brutal quanto misterioso.
+          </p>
+
+          <div class="meta">18 AGO 2026 · 4 MIN DE LEITURA</div>
+
+          <a href="#" class="read-more">LER MATÉRIA →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="latest">
+      <div class="section-heading">
+        <div class="section-label">ÚLTIMAS NOTÍCIAS</div>
+        <a href="#" class="view-all">VER TODAS →</a>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card">
+          <div class="card-image">
+            <img src="imagens/inkaro1.jpg" alt="INKARO 1">
+          </div>
+          <div class="tag">LANÇAMENTOS</div>
+          <h3>Os indies que estamos de olho em 2026</h3>
+          <p>Uma seleção de jogos independentes para ficar de olho.</p>
+          <div class="meta">18 AGO 2026</div>
+        </article>
+
+        <article class="news-card">
+          <div class="card-image">
+            <img src="imagens/inkaro2.jpg" alt="INKARO 3">
+          </div>
+          <div class="tag">NOTÍCIAS</div>
+          <h3>Novos projetos indie chamam atenção</h3>
+          <p>Pequenos estúdios continuam trazendo ideias diferentes.</p>
+          <div class="meta">17 AGO 2026</div>
+        </article>
+
+        <article class="news-card">
+          <div class="card-image video-card">
+            <iframe
+              src="https://www.youtube.com/embed/Bl0biSZ3XXM"
+              title="Vídeo de INKARO no YouTube"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="tag">REVIEWS</div>
+          <h3>Vale a pena jogar esse novo indie?</h3>
+          <p>Confira nossas primeiras impressões sobre o jogo.</p>
+          <div class="meta">16 AGO 2026</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>INDIE//WIRE</span>
+    <span>NOTÍCIAS SOBRE JOGOS INDEPENDENTES</span>
+  </footer>
+
+  <div class="login-modal" data-login-modal hidden>
+    <div class="login-backdrop" data-close-login></div>
+    <section class="login-panel" role="dialog" aria-modal="true" aria-labelledby="login-title">
+      <button class="login-close" type="button" aria-label="Fechar login" data-close-login>×</button>
+      <div class="section-label">ACESSO DO USUÁRIO</div>
+      <h2 id="login-title">Entrar na INDIE//WIRE</h2>
+      <p class="login-intro">Acesse sua conta para salvar matérias e acompanhar seus indies favoritos.</p>
+
+      <form class="login-form" data-login-form>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required>
+
+        <label for="login-password">Senha</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="6" required>
+
+        <button class="login-submit" type="submit">ENTRAR NA CONTA</button>
+        <p class="login-status" data-login-status aria-live="polite"></p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const loginModal = document.querySelector('[data-login-modal]');
+    const loginForm = document.querySelector('[data-login-form]');
+    const loginStatus = document.querySelector('[data-login-status]');
+
+    function closeLogin() {
+      loginModal.hidden = true;
+      document.body.classList.remove('modal-open');
+    }
+
+    document.querySelector('[data-open-login]').addEventListener('click', () => {
+      loginModal.hidden = false;
+      document.body.classList.add('modal-open');
+      document.querySelector('#login-email').focus();
+    });
+
+    document.querySelectorAll('[data-close-login]').forEach((element) => {
+      element.addEventListener('click', closeLogin);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !loginModal.hidden) {
+        closeLogin();
+      }
+    });
+
+    loginForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      loginStatus.textContent = 'Login demonstrativo realizado com sucesso.';
+      loginStatus.classList.add('is-visible');
+    });
+  </script>
+</body>
+</html>
